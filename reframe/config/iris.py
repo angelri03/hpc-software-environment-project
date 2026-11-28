@@ -11,7 +11,7 @@ site_configuration = {
                     "descr": "iris compute nodes, broadwell",
                     "scheduler": "slurm",
                     "launcher": "srun",
-                    "access": ["--partition=batch", "--constraint=broadwell"],
+                    "access": ["--partition=batch", "--qos=normal", "--constraint=broadwell"],
                     "environs": ["testing-foss", "testing-easybuild"],
                 },
                 {
@@ -19,7 +19,7 @@ site_configuration = {
                     "descr": "iris compute nodes, skylake",
                     "scheduler": "slurm",
                     "launcher": "srun",
-                    "access": ["--partition=batch", "--constraint=skylake"],
+                    "access": ["--partition=batch", "--qos=normal", "--constraint=skylake"],
                     "environs": ["testing-foss", "testing-easybuild"],
                 },
             ],

@@ -11,7 +11,7 @@ site_configuration = {
                     "descr": "Aion compute nodes",
                     "scheduler": "slurm",
                     "launcher": "srun",
-                    "access": ["--partition=batch"],
+                    "access": ["--partition=batch", "--qos=normal"],
                     "environs": ["testing-foss", "testing-easybuild"],
                 }
             ],
