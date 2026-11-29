@@ -64,6 +64,9 @@ class OMBGenericBuild(rfm.CompileOnlyRegressionTest):
     sourcesdir = None
     sourcepath = ""
     build_system = "Autotools"
+    # Build on a node of the target partition (same CPU as the run tests).
+    build_locally = False
+    build_time_limit = "30m"
 
     @run_before("compile")
     def configure_build(self):

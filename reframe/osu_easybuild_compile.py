@@ -62,6 +62,10 @@ class OMBEasyBuildBuild(rfm.CompileOnlyRegressionTest):
     sourcesdir = None
     sourcepath = ""
     build_system = "CustomBuild"
+    # Build on a node of the target partition: EasyBuild compiles with
+    # -march=native, so a Skylake-built binary crashes on Broadwell.
+    build_locally = False
+    build_time_limit = "30m"
 
     @run_before("compile")
     def configure_build(self):
