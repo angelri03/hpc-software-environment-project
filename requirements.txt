@@ -1,1 +1,3 @@
-reframe-hpc==4.11.0
+# Only needed for the analysis script (analysis/analyze.py).
+# The tests themselves use the cluster module devel/ReFrame/4.8.4-GCCcore-14.2.0.
+matplotlib
