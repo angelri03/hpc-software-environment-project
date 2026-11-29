@@ -7,8 +7,7 @@
 #SBATCH -t 6:00:00
 #SBATCH -o campaign-%j.out
 
-module load env/testing/2025a lang/Python
-source ~/hpc-software-environment-project/.venv/bin/activate
+module load env/testing/2025a devel/ReFrame/4.8.4-GCCcore-14.2.0
 cd ~/hpc-software-environment-project/reframe
 
 reframe -C config/aion.py \
