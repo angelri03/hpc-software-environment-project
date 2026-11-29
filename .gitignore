@@ -23,6 +23,7 @@ Thumbs.db
 
 # --- slurm ---
 slurm-*.out
+campaign-*.out
 *.err
 
 # --- easybuild ---
@@ -32,6 +33,7 @@ slurm-*.out
 
 # --- python ---
 .venv/
+.venv-iris/
 venv/
 __pycache__/
 *.py[cod]

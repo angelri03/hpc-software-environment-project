@@ -9,7 +9,11 @@ The only ReFrame configuration is in `reframe/config/`: use `config/aion.py` on 
 ## Directory Structure
 
 ```text
-hpc-se-project/
+hpc-software-environment-project/
+├── run_aion.sh                  # batch script: all tests on Aion
+├── run_iris.sh                  # batch script: all tests on one Iris node type
+├── analysis/analyze.py          # perflogs -> tables, plots, reference values
+├── docs/images/                 # Aion and Iris CPU topology diagrams
 └── reframe/
     ├── README.md               # ReFrame test documentation
     ├── config/
@@ -18,9 +22,6 @@ hpc-se-project/
     ├── easyconfigs/
     │   └── OSU-Micro-Benchmarks-7.5-foss-2025a-project.eb
     │                           # Build OMB 7.5 with foss/2025a; use the -project version suffix
-    ├── images/
-    │   ├── aion_full_topology.svg # Aion CPU topology
-    │   └── iris_full_topology.svg # Iris CPU topology
     ├── scripts/
     │   └── prepare_omb.py       # Download, verify, cache, and extract OMB sources
     ├── src/                     # OSU source archive cache for generic compile (created automatically)
@@ -31,7 +32,14 @@ hpc-se-project/
 
 ## Prerequisites
 
-- All three cases use `env/testing/2025a` environment. ReFrame model `devel/ReFrame` need to be available on the node, with Lmod and `srun` environment.
+- All three cases use the `env/testing/2025a` software set and ReFrame from the
+  cluster module `devel/ReFrame/4.8.4-GCCcore-14.2.0` (no installation needed).
+  Lmod is not available on the login nodes, so ReFrame must run inside a Slurm
+  job: use the batch scripts `run_aion.sh` / `run_iris.sh` in the repository
+  root, or an interactive allocation (`salloc`).
+- All test jobs are submitted with `--partition=batch --qos=normal`
+  (set in `config/aion.py` and `config/iris.py`). Without an explicit QOS, jobs
+  run with QOS `low`, which has lower priority and can be preempted.
 - Existing-module tests load
   `perf/OSU-Micro-Benchmarks/7.5-gompi-2025a`.
 - For generic compilation,
@@ -42,18 +50,29 @@ hpc-se-project/
   dependencies. It uses a project-local EasyConfig with `toolchain/foss/2025a`.
 - The Iris Slurm `batch` partition mixes Broadwell and Skylake nodes.
   `config/iris.py` defines one ReFrame partition per node type, `iris:broadwell` (`--constraint=broadwell`) and `iris:skylake` (`--constraint=skylake`), so their results are never mixed.
-  The Iris CPU placements and references below were measured on Broadwell.
+  The Iris CPU placements were checked on both node types (the binding check
+  passes on Broadwell and Skylake).
 
 ## Usage
 
 The tests use ReFrame and Slurm to run `osu_latency` and `osu_bw` with different MPI process placements.
 
-Run the following commands from the corresponding cluster's login node.
-
-First, enter the test directory from the repository root:
+The easiest way to run everything is the batch scripts in the repository root
+(see the main [README](../README.md)):
 
 ```bash
-cd reframe
+sbatch run_aion.sh                                   # on Aion
+sbatch -J iris-broadwell run_iris.sh broadwell       # on Iris
+sbatch -J iris-skylake   run_iris.sh skylake         # on Iris
+```
+
+To run single test files by hand, start an interactive allocation, load
+ReFrame and enter the test directory:
+
+```bash
+salloc -p batch --qos=normal -N 1 -t 2:00:00
+module load env/testing/2025a devel/ReFrame/4.8.4-GCCcore-14.2.0
+cd ~/hpc-software-environment-project/reframe
 ```
 
 **Aion:**
@@ -111,6 +130,14 @@ The script uses `OSU-Micro-Benchmarks-7.5-foss-2025a-project.eb` (its
 `EASYCONFIG` value). The EasyConfig's `versionsuffix = '-project'` sets the
 installation version to `7.5-foss-2025a-project` independently of its filename.
 
+**Where the builds run:** both build tests set `build_locally = False`, so each
+build is submitted as a Slurm job on a node of the partition it is built for
+(Broadwell binaries on a Broadwell node, Skylake binaries on a Skylake node).
+EasyBuild compiles with `-march=native` by default; when the build ran on the
+node of the ReFrame controller (a Skylake node), the "Broadwell" binaries
+contained AVX-512 instructions and crashed on Broadwell with
+`Illegal instruction`.
+
 ReFrame automatically handles Slurm job submission, CPU binding verification, benchmark execution, and performance extraction.
 
 With the default ReFrame paths and the working directory shown above, staging
@@ -155,6 +182,8 @@ After each run, ReFrame checks the exit code, successful binding checks, expecte
 same-node or cross-node rank placement, and the benchmark result row. It then
 compares the extracted metric against the reference for the cluster and
 placement, accepting values within ±30% of that reference.
+(These are preliminary references; they will be replaced by the medians of
+the measurement campaign, computed with `analysis/analyze.py`.)
 
 ## CPU Topology
 
@@ -164,11 +193,11 @@ its details at full size.
 
 ### Aion
 
-[![Aion CPU topology](images/aion_full_topology.svg)](images/aion_full_topology.svg)
+[![Aion CPU topology](../docs/images/aion_full_topology.svg)](../docs/images/aion_full_topology.svg)
 
 ### Iris
 
-[![Iris CPU topology](images/iris_full_topology.svg)](images/iris_full_topology.svg)
+[![Iris CPU topology](../docs/images/iris_full_topology.svg)](../docs/images/iris_full_topology.svg)
 
 ## Benchmark Coverage
 
