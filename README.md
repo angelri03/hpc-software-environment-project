@@ -107,10 +107,15 @@ python3 analysis/analyze.py
 |------------------------------|----------------------------------------------------------------|
 | `results/csv/all_runs.csv`   | one row per benchmark run, including the nodes it ran on       |
 | `results/csv/summary.csv`    | median, spread and suggested tolerance per test                |
-| `results/references.py`      | reference values per binary source, in the format of the tests |
+| `reframe/references.py`      | reference values the tests check against (per source, partition, placement) |
 | `report/figures/*.png`       | latency and bandwidth plots per cluster / node type            |
 
 Runs that are more than 25 % away from the median of their test are reported
 as outliers and left out of the reference values (for example a slow node pair).
+
+The tests read their reference values from `reframe/references.py`. To update
+them after new runs, rerun `python3 analysis/analyze.py` and commit that file.
+Tolerances are one-sided: latency fails only when it is too high, bandwidth
+only when it is too low.
 
 See [reframe/README.md](reframe/README.md) for the details of the tests.

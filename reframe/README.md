@@ -181,9 +181,19 @@ All three implementations run the following measurements for each applicable pla
 After each run, ReFrame checks the exit code, successful binding checks, expected
 same-node or cross-node rank placement, and the benchmark result row. It then
 compares the extracted metric against the reference for the cluster and
-placement, accepting values within ±30% of that reference.
-(These are preliminary references; they will be replaced by the medians of
-the measurement campaign, computed with `analysis/analyze.py`.)
+placement. The reference values are stored in `reframe/references.py`, one per
+binary source, partition, placement and benchmark, and are shared by all three
+test files. They are generated from the measurement campaign by
+`analysis/analyze.py`:
+
+- value: median of all runs of that test that are not outliers;
+- tolerance: based on the measured run-to-run spread (at least 10 %);
+- one-sided: latency fails only when it is higher than value + tolerance,
+  bandwidth only when it is lower than value - tolerance. A faster node is not a
+  regression (e.g. aion-0292 has about 30 % higher intra-node bandwidth).
+
+If `references.py` is missing, the tests still run and check the CPU binding,
+but skip the performance check.
 
 ## CPU Topology
 

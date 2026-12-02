@@ -9,6 +9,7 @@ This Aion version builds using a project-local EasyConfig (foss/2025a).
 
 import os
 from pathlib import Path
+import importlib.util
 import shlex
 
 import reframe as rfm
@@ -26,20 +27,25 @@ ROOT = Path(__file__).resolve().parent
 EASYCONFIG = "OSU-Micro-Benchmarks-7.5-foss-2025a-project.eb"
 OMB_INSTALL_VERSION = "7.5-foss-2025a-project"
 
-PERFORMANCE_REFERENCES = {
-    "aion:batch": {
-        "same_numa": {"latency": 0.59, "bandwidth": 14858},
-        "cross_numa": {"latency": 2.34, "bandwidth": 12098},
-        "cross_socket": {"latency": 3.78, "bandwidth": 9870},
-        "inter_node": {"latency": 3.89, "bandwidth": 12328},
-    },
-    "iris:broadwell": {
-        "same_numa": {"latency": 1.81, "bandwidth": 16362},
-        "cross_socket": {"latency": 3.64, "bandwidth": 16692},
-        "inter_node": {"latency": 4.09, "bandwidth": 12123},
-    },
-}
-PERFORMANCE_TOLERANCE = 0.30
+# Reference values for this binary source. All three test files read them
+# from reframe/references.py, which analysis/analyze.py generates from the
+# measurement campaign. Each entry is (value, lower, upper): latency only has
+# an upper limit, bandwidth only a lower limit (being faster is not a failure).
+BINARY_SOURCE = "easybuild"
+
+
+def _load_references(source):
+    path = Path(__file__).with_name("references.py")
+    if not path.exists():  # no campaign analysed yet: no performance check
+        return {}
+    spec = importlib.util.spec_from_file_location("osu_references", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.REFERENCES.get(source, {})
+
+
+PERFORMANCE_REFERENCES = _load_references(BINARY_SOURCE)
+
 AION_PLACEMENTS = {
     "same_numa": ((0, 0, 0), (1, 0, 0)),
     "cross_numa": ((0, 0, 0), (16, 0, 1)),
@@ -174,12 +180,13 @@ printf 'BIND_OK rank=%s host=%s cpu=%s socket=%s numa=%s\n' \
         metric = "latency" if self.omb_binary == "osu_latency" else "bandwidth"
         unit = "us" if metric == "latency" else "MB/s"
         partition = self.current_partition.fullname
-        value = PERFORMANCE_REFERENCES.get(partition, {}).get(self.placement, {}).get(metric)
-        if value is None:
+        entry = PERFORMANCE_REFERENCES.get(partition, {}).get(self.placement, {}).get(metric)
+        if entry is None:
             return
+        value, lower, upper = entry
         self.reference = {
             partition: {
-                metric: (value, -PERFORMANCE_TOLERANCE, PERFORMANCE_TOLERANCE, unit)
+                metric: (value, lower, upper, unit)
             }
         }
 
