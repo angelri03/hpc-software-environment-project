@@ -55,6 +55,13 @@ def source_of(basename):
     return None
 
 
+def partition_of(row):
+    """'aion:batch' from a ReFrame 4.11 (sysenv) or 4.8 (system, partition) row."""
+    if row.get('sysenv'):
+        return row['sysenv'].split('+')[0]
+    return f"{row['system']}:{row['partition']}"
+
+
 def read_perflog(path):
     """Yield one dict per benchmark run. Handles repeated header lines."""
     header = None
@@ -69,7 +76,10 @@ def read_perflog(path):
             row = dict(zip(header, fields))
             metric = 'latency' if 'latency_value' in row else (
                 'bandwidth' if 'bandwidth_value' in row else None)
-            source = source_of(row.get('basename', ''))
+            # ReFrame 4.11 writes 'basename'; 4.8 only the display name
+            # 'OSULatency %placement=same_numa'
+            basename = row.get('basename') or row.get('name', '').split(' ')[0]
+            source = source_of(basename)
             if metric is None or source is None:
                 continue                         # e.g. build tests
             try:
@@ -78,22 +88,24 @@ def read_perflog(path):
                 continue
             yield {
                 'time': row['job_completion_time'],
-                'partition': row['sysenv'].split('+')[0],   # e.g. aion:batch
+                'partition': partition_of(row),             # e.g. aion:batch
                 'benchmark': metric,
                 'unit': row[f'{metric}_unit'],
                 'placement': row['placement'],
                 'source': source,
                 'value': value,
                 'result': row['result'],
-                'nodes': row['job_nodelist_folded'],
-                'job_id': row['job_id'],
+                'nodes': row.get('job_nodelist_folded') or row.get('job_nodelist', ''),
+                'job_id': row.get('job_id') or row.get('jobid', ''),
             }
 
 
 def load(dirs):
     runs, seen = [], set()
     for d in dirs:
-        for path in sorted(Path(d).rglob('*.log')):
+        # *.log and the *.log.h0, *.log.h1 ... files ReFrame keeps when the
+        # perflog format changes (e.g. after switching ReFrame versions)
+        for path in sorted(Path(d).rglob('*.log*')):
             for r in read_perflog(path):
                 key = (r['partition'], r['job_id'], r['benchmark'])
                 if key not in seen:              # same run in two folders
