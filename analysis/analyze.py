@@ -8,7 +8,7 @@ reframe/perflogs and results/perflogs), and writes:
   results/csv/summary.csv      median / spread / suggested tolerance per test
   reframe/references.py        reference values read by the three ReFrame tests
                                (one entry per source, partition, placement)
-  report/figures/*.png         plots (only if matplotlib is installed)
+  docs/images/*.png            plots (only if matplotlib is installed)
 
 Usage (from the repository root):
     python3 analysis/analyze.py
@@ -310,7 +310,7 @@ def main():
                'value', 'unit', 'result', 'outlier', 'nodes', 'job_id'])
     write_csv(csv_dir / 'summary.csv', summary, list(summary[0]))
     write_references(ROOT / 'reframe' / 'references.py', summary)
-    figures = plot(runs, summary, ROOT / 'report' / 'figures')
+    figures = plot(runs, summary, ROOT / 'docs' / 'images')
 
     # ---- console report ----
     print(f'{len(runs)} benchmark runs read from {len(dirs)} folder(s)\n')

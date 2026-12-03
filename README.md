@@ -15,14 +15,14 @@ sources: the existing module, a generic source build, and an EasyBuild build.
 
 ## Repository Structure
 
-| Folders / files | Contents                                                  |
-|-----------------|-----------------------------------------------------------|
-| `reframe/`      | ReFrame tests, cluster configuration, and EasyConfig      |
-| `run_aion.sh`   | Batch script: runs all tests on Aion                      |
-| `run_iris.sh`   | Batch script: runs all tests on one Iris node type        |
+| Folders / files | Contents                                                              |
+|-----------------|-----------------------------------------------------------------------|
+| `reframe/`      | ReFrame tests, cluster configuration, and EasyConfig                  |
+| `run_aion.sh`   | Batch script: runs all tests on Aion                                  |
+| `run_iris.sh`   | Batch script: runs all tests on one Iris node type                    |
 | `analysis/`     | Script that turns the results into tables, plots and reference values |
-| `results/`      | Results we chose to keep: perflogs, CSV tables, topology  |
-| `docs/`         | Documentation and CPU topology diagrams                   |
+| `results/`      | Results we chose to keep: perflogs and CSV tables                     |
+| `docs/`         | Documentation, CPU topology diagrams and result plots                 |
 
 ## Setup
 
@@ -108,7 +108,7 @@ python3 analysis/analyze.py
 | `results/csv/all_runs.csv`   | one row per benchmark run, including the nodes it ran on       |
 | `results/csv/summary.csv`    | median, spread and suggested tolerance per test                |
 | `reframe/references.py`      | reference values the tests check against (per source, partition, placement) |
-| `report/figures/*.png`       | latency and bandwidth plots per cluster / node type            |
+| `docs/images/*.png`          | latency and bandwidth plots per cluster / node type            |
 
 Runs that are more than 25 % away from the median of their test are reported
 as outliers and left out of the reference values (for example a slow node pair).
@@ -118,4 +118,6 @@ them after new runs, rerun `python3 analysis/analyze.py` and commit that file.
 Tolerances are one-sided: latency fails only when it is too high, bandwidth
 only when it is too low.
 
-See [reframe/README.md](reframe/README.md) for the details of the tests.
+See [reframe/README.md](reframe/README.md) for the details of the tests and
+[docs/documentation.md](docs/documentation.md) for design decisions, how the
+reference values are computed, the results, and problems we ran into.
