@@ -19,6 +19,10 @@ time,partition,benchmark,placement,source,value,unit,result,outlier,nodes,job_id
 2026-11-30T20:55:32,aion:batch,bandwidth,cross_socket,module,9503.85,MB/s,pass,False,aion-0316,16408381
 2026-11-30T20:55:32,aion:batch,bandwidth,cross_numa,module,16728.22,MB/s,fail,True,aion-0175,16408380
 2026-11-30T20:55:34,aion:batch,bandwidth,inter_node,module,12325.01,MB/s,pass,False,"aion-0177,aion-0316",16408384
+2026-12-02T17:36:20,aion:batch,bandwidth,same_numa,module,14584.0,MB/s,pass,False,aion-0041,16462521
+2026-12-02T17:36:20,aion:batch,bandwidth,cross_numa,module,12020.29,MB/s,pass,False,aion-0172,16462522
+2026-12-02T17:36:20,aion:batch,bandwidth,cross_socket,module,9301.69,MB/s,pass,False,aion-0331,16462523
+2026-12-02T17:36:22,aion:batch,bandwidth,inter_node,module,12326.21,MB/s,pass,False,"aion-0041,aion-0117",16462526
 2026-11-27T16:26:39,aion:batch,bandwidth,same_numa,module,15575.28,MB/s,pass,False,aion-0179,16345776
 2026-11-27T16:26:49,aion:batch,bandwidth,cross_numa,module,14339.67,MB/s,pass,False,aion-0179,16345777
 2026-11-27T16:26:51,aion:batch,bandwidth,cross_socket,module,9352.67,MB/s,pass,False,aion-0187,16345778
@@ -59,6 +63,10 @@ time,partition,benchmark,placement,source,value,unit,result,outlier,nodes,job_id
 2026-11-30T21:00:55,aion:batch,bandwidth,cross_numa,easybuild,8945.25,MB/s,pass,True,aion-0175,16408570
 2026-11-30T21:00:57,aion:batch,bandwidth,cross_socket,easybuild,8642.84,MB/s,pass,False,aion-0064,16408585
 2026-11-30T21:00:58,aion:batch,bandwidth,inter_node,easybuild,12326.45,MB/s,pass,False,"aion-0064,aion-0175",16408586
+2026-12-02T17:41:55,aion:batch,bandwidth,same_numa,easybuild,14750.96,MB/s,pass,False,aion-0306,16463183
+2026-12-02T17:41:55,aion:batch,bandwidth,cross_numa,easybuild,12059.98,MB/s,pass,False,aion-0301,16463184
+2026-12-02T17:41:56,aion:batch,bandwidth,cross_socket,easybuild,9407.23,MB/s,pass,False,aion-0300,16463185
+2026-12-02T17:41:56,aion:batch,bandwidth,inter_node,easybuild,12328.79,MB/s,pass,False,"aion-0306,aion-0345",16463186
 2026-11-27T18:01:40,aion:batch,bandwidth,same_numa,easybuild,14762.94,MB/s,pass,False,aion-0212,16346557
 2026-11-27T18:01:40,aion:batch,bandwidth,cross_numa,easybuild,12095.08,MB/s,pass,False,aion-0085,16346558
 2026-11-27T18:01:42,aion:batch,bandwidth,cross_socket,easybuild,9486.8,MB/s,pass,False,aion-0212,16346559
@@ -95,6 +103,10 @@ time,partition,benchmark,placement,source,value,unit,result,outlier,nodes,job_id
 2026-11-30T20:58:46,aion:batch,bandwidth,cross_numa,generic,11971.63,MB/s,pass,False,aion-0064,16408488
 2026-11-30T20:59:47,aion:batch,bandwidth,cross_socket,generic,9397.71,MB/s,pass,False,aion-0064,16408489
 2026-11-30T21:00:48,aion:batch,bandwidth,inter_node,generic,12325.4,MB/s,pass,False,"aion-0064,aion-0175",16408508
+2026-12-02T17:37:45,aion:batch,bandwidth,same_numa,generic,12571.36,MB/s,pass,False,aion-0172,16463090
+2026-12-02T17:37:46,aion:batch,bandwidth,cross_numa,generic,11819.05,MB/s,pass,False,aion-0307,16463091
+2026-12-02T17:37:46,aion:batch,bandwidth,cross_socket,generic,9569.43,MB/s,pass,False,aion-0070,16463092
+2026-12-02T17:37:48,aion:batch,bandwidth,inter_node,generic,12326.42,MB/s,pass,False,"aion-0172,aion-0307",16463093
 2026-11-27T18:01:28,aion:batch,bandwidth,same_numa,generic,14691.7,MB/s,pass,False,aion-0212,16346518
 2026-11-27T18:01:28,aion:batch,bandwidth,cross_numa,generic,12017.06,MB/s,pass,False,aion-0085,16346533
 2026-11-27T18:01:30,aion:batch,bandwidth,cross_socket,generic,9536.82,MB/s,pass,False,aion-0212,16346551
@@ -131,6 +143,10 @@ time,partition,benchmark,placement,source,value,unit,result,outlier,nodes,job_id
 2026-11-30T20:54:24,aion:batch,latency,cross_numa,module,2.32,us,pass,False,aion-0316,16408374
 2026-11-30T20:54:26,aion:batch,latency,cross_socket,module,3.78,us,pass,False,aion-0316,16408375
 2026-11-30T20:55:30,aion:batch,latency,inter_node,module,4.42,us,pass,False,"aion-0177,aion-0316",16408376
+2026-12-02T17:36:18,aion:batch,latency,same_numa,module,0.58,us,pass,False,aion-0041,16462517
+2026-12-02T17:36:18,aion:batch,latency,cross_numa,module,2.34,us,pass,False,aion-0331,16462518
+2026-12-02T17:36:18,aion:batch,latency,cross_socket,module,3.78,us,pass,False,aion-0172,16462519
+2026-12-02T17:36:20,aion:batch,latency,inter_node,module,4.35,us,pass,False,"aion-0070,aion-0271",16462520
 2026-11-27T16:16:20,aion:batch,latency,same_numa,module,0.57,us,pass,False,aion-0337,16345768
 2026-11-27T16:16:22,aion:batch,latency,cross_numa,module,2.32,us,pass,False,aion-0337,16345769
 2026-11-27T16:16:25,aion:batch,latency,cross_socket,module,3.77,us,pass,False,aion-0337,16345774
@@ -171,6 +187,10 @@ time,partition,benchmark,placement,source,value,unit,result,outlier,nodes,job_id
 2026-11-30T21:00:50,aion:batch,latency,cross_numa,easybuild,2.33,us,pass,False,aion-0175,16408516
 2026-11-30T21:00:52,aion:batch,latency,cross_socket,easybuild,3.79,us,pass,False,aion-0064,16408517
 2026-11-30T21:00:53,aion:batch,latency,inter_node,easybuild,4.66,us,pass,False,"aion-0064,aion-0175",16408519
+2026-12-02T17:41:53,aion:batch,latency,same_numa,easybuild,0.58,us,pass,False,aion-0300,16463178
+2026-12-02T17:41:53,aion:batch,latency,cross_numa,easybuild,2.32,us,pass,False,aion-0301,16463179
+2026-12-02T17:41:53,aion:batch,latency,cross_socket,easybuild,3.78,us,pass,False,aion-0306,16463180
+2026-12-02T17:41:55,aion:batch,latency,inter_node,easybuild,3.88,us,pass,False,"aion-0300,aion-0345",16463181
 2026-11-27T18:01:34,aion:batch,latency,same_numa,easybuild,0.58,us,pass,False,aion-0212,16346553
 2026-11-27T18:01:34,aion:batch,latency,cross_numa,easybuild,2.34,us,pass,False,aion-0085,16346554
 2026-11-27T18:01:36,aion:batch,latency,cross_socket,easybuild,3.77,us,pass,False,aion-0212,16346555
@@ -207,6 +227,10 @@ time,partition,benchmark,placement,source,value,unit,result,outlier,nodes,job_id
 2026-11-30T20:57:23,aion:batch,latency,cross_numa,generic,2.32,us,pass,False,aion-0064,16408484
 2026-11-30T20:57:25,aion:batch,latency,cross_socket,generic,3.79,us,pass,False,aion-0064,16408485
 2026-11-30T21:00:47,aion:batch,latency,inter_node,generic,4.84,us,pass,False,"aion-0064,aion-0175",16408486
+2026-12-02T17:37:39,aion:batch,latency,same_numa,generic,0.57,us,pass,False,aion-0307,16463086
+2026-12-02T17:37:40,aion:batch,latency,cross_numa,generic,2.33,us,pass,False,aion-0307,16463087
+2026-12-02T17:37:42,aion:batch,latency,cross_socket,generic,3.78,us,pass,False,aion-0307,16463088
+2026-12-02T17:37:44,aion:batch,latency,inter_node,generic,4.33,us,pass,False,"aion-0070,aion-0307",16463089
 2026-11-27T18:00:44,aion:batch,latency,same_numa,generic,0.6,us,pass,False,aion-0212,16346180
 2026-11-27T18:01:24,aion:batch,latency,cross_numa,generic,2.33,us,pass,False,aion-0212,16346181
 2026-11-27T18:01:24,aion:batch,latency,cross_socket,generic,3.78,us,pass,False,aion-0085,16346182
@@ -223,6 +247,9 @@ time,partition,benchmark,placement,source,value,unit,result,outlier,nodes,job_id
 2026-11-29T14:16:53,aion:batch,latency,cross_numa,generic,2.32,us,pass,False,aion-0291,16378848
 2026-11-29T14:16:53,aion:batch,latency,cross_socket,generic,3.78,us,pass,False,aion-0292,16378849
 2026-11-29T14:16:55,aion:batch,latency,inter_node,generic,4.02,us,pass,False,aion-[0291-0292],16378850
+2026-12-05T17:37:48,iris:broadwell,bandwidth,same_numa,module,7063.33,MB/s,fail,True,iris-104,6474682
+2026-12-05T17:38:49,iris:broadwell,bandwidth,cross_socket,module,6778.66,MB/s,fail,True,iris-104,6474684
+2026-12-05T17:39:19,iris:broadwell,bandwidth,inter_node,module,12109.84,MB/s,pass,False,"iris-058,iris-104",6474686
 2026-11-28T21:20:52,iris:broadwell,bandwidth,same_numa,module,16402.25,MB/s,pass,False,iris-070,6438121
 2026-11-28T21:20:52,iris:broadwell,bandwidth,cross_socket,module,15649.84,MB/s,pass,False,iris-071,6438122
 2026-11-28T21:20:52,iris:broadwell,bandwidth,inter_node,module,12119.66,MB/s,pass,False,iris-[072-073],6438123
@@ -238,6 +265,9 @@ time,partition,benchmark,placement,source,value,unit,result,outlier,nodes,job_id
 2026-11-30T06:45:59,iris:broadwell,bandwidth,same_numa,generic,7127.14,MB/s,fail,True,iris-102,6447975
 2026-11-30T06:46:59,iris:broadwell,bandwidth,cross_socket,generic,6852.68,MB/s,fail,True,iris-102,6448034
 2026-11-30T06:52:37,iris:broadwell,bandwidth,inter_node,generic,12122.88,MB/s,pass,False,"iris-[074,076]",6448091
+2026-12-05T17:37:08,iris:broadwell,latency,same_numa,module,4.7,us,fail,True,iris-104,6474676
+2026-12-05T17:37:12,iris:broadwell,latency,cross_socket,module,6.83,us,fail,True,iris-104,6474678
+2026-12-05T17:39:17,iris:broadwell,latency,inter_node,module,5.56,us,fail,True,"iris-058,iris-104",6474680
 2026-11-28T21:20:51,iris:broadwell,latency,same_numa,module,1.83,us,pass,False,iris-058,6438115
 2026-11-28T21:20:51,iris:broadwell,latency,cross_socket,module,3.64,us,pass,False,iris-066,6438116
 2026-11-28T21:20:52,iris:broadwell,latency,inter_node,module,3.87,us,pass,False,iris-[067-068],6438118
@@ -247,6 +277,8 @@ time,partition,benchmark,placement,source,value,unit,result,outlier,nodes,job_id
 2026-11-30T06:52:39,iris:broadwell,latency,same_numa,easybuild,1.81,us,pass,False,iris-074,6448097
 2026-11-30T06:52:40,iris:broadwell,latency,cross_socket,easybuild,3.67,us,pass,False,iris-076,6448132
 2026-11-30T06:52:42,iris:broadwell,latency,inter_node,easybuild,4.08,us,pass,False,"iris-[074,076]",6448133
+2026-12-05T17:39:21,iris:broadwell,latency,same_numa,generic,1.81,us,pass,False,iris-058,6474702
+2026-12-05T17:39:23,iris:broadwell,latency,cross_socket,generic,7.66,us,fail,True,iris-104,6474721
 2026-11-28T21:22:51,iris:broadwell,latency,same_numa,generic,1.8,us,pass,False,iris-071,6438137
 2026-11-28T21:22:51,iris:broadwell,latency,cross_socket,generic,3.66,us,pass,False,iris-072,6438138
 2026-11-28T21:22:52,iris:broadwell,latency,inter_node,generic,3.88,us,pass,False,iris-[073-074],6438140
@@ -256,6 +288,9 @@ time,partition,benchmark,placement,source,value,unit,result,outlier,nodes,job_id
 2026-11-30T06:31:55,iris:skylake,bandwidth,same_numa,module,20072.95,MB/s,pass,False,iris-136,6444011
 2026-11-30T06:35:55,iris:skylake,bandwidth,cross_socket,module,19638.93,MB/s,pass,False,iris-136,6444012
 2026-11-30T06:51:34,iris:skylake,bandwidth,inter_node,module,12102.63,MB/s,pass,False,"iris-113,iris-136",6444013
+2026-12-05T17:35:46,iris:skylake,bandwidth,same_numa,module,20570.68,MB/s,pass,False,iris-133,6474681
+2026-12-05T17:35:47,iris:skylake,bandwidth,cross_socket,module,19033.27,MB/s,pass,False,iris-152,6474683
+2026-12-05T17:36:47,iris:skylake,bandwidth,inter_node,module,12116.81,MB/s,pass,False,"iris-125,iris-133",6474685
 2026-11-29T07:26:37,iris:skylake,bandwidth,same_numa,module,19648.41,MB/s,pass,False,iris-134,6438117
 2026-11-29T07:27:12,iris:skylake,bandwidth,cross_socket,module,20019.24,MB/s,pass,False,iris-134,6438119
 2026-11-29T07:27:12,iris:skylake,bandwidth,inter_node,module,12117.88,MB/s,pass,False,"iris-[152,160]",6438120
@@ -274,6 +309,9 @@ time,partition,benchmark,placement,source,value,unit,result,outlier,nodes,job_id
 2026-11-30T06:21:54,iris:skylake,latency,same_numa,module,1.94,us,pass,False,iris-136,6444008
 2026-11-30T06:26:54,iris:skylake,latency,cross_socket,module,3.85,us,pass,False,iris-136,6444009
 2026-11-30T06:51:32,iris:skylake,latency,inter_node,module,4.68,us,pass,False,"iris-113,iris-136",6444010
+2026-12-05T17:33:30,iris:skylake,latency,same_numa,module,1.92,us,pass,False,iris-133,6474675
+2026-12-05T17:33:45,iris:skylake,latency,cross_socket,module,3.78,us,pass,False,iris-133,6474677
+2026-12-05T17:34:46,iris:skylake,latency,inter_node,module,4.64,us,pass,False,"iris-133,iris-152",6474679
 2026-11-29T07:26:13,iris:skylake,latency,same_numa,module,1.94,us,pass,False,iris-152,6438112
 2026-11-29T07:26:13,iris:skylake,latency,cross_socket,module,3.78,us,pass,False,iris-160,6438113
 2026-11-29T07:26:36,iris:skylake,latency,inter_node,module,4.31,us,pass,False,"iris-[152,160]",6438114
@@ -286,6 +324,8 @@ time,partition,benchmark,placement,source,value,unit,result,outlier,nodes,job_id
 2026-11-30T06:40:56,iris:skylake,latency,same_numa,generic,1.95,us,pass,False,iris-136,6444026
 2026-11-30T06:44:57,iris:skylake,latency,cross_socket,generic,3.81,us,pass,False,iris-136,6444060
 2026-11-30T06:51:58,iris:skylake,latency,inter_node,generic,4.65,us,pass,False,"iris-113,iris-136",6447982
+2026-12-05T17:36:46,iris:skylake,latency,same_numa,generic,1.94,us,pass,False,iris-152,6474703
+2026-12-05T17:37:47,iris:skylake,latency,cross_socket,generic,3.78,us,pass,False,iris-133,6474727
 2026-11-29T07:27:36,iris:skylake,latency,same_numa,generic,1.91,us,pass,False,iris-134,6438135
 2026-11-29T07:27:36,iris:skylake,latency,cross_socket,generic,3.77,us,pass,False,iris-152,6438136
 2026-11-29T07:28:11,iris:skylake,latency,inter_node,generic,4.31,us,pass,False,"iris-[152,160]",6440769

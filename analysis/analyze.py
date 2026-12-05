@@ -14,9 +14,12 @@ Usage (from the repository root):
     python3 analysis/analyze.py
     python3 analysis/analyze.py results/perflogs      # other perflog folder
 
-A run counts as an OUTLIER when it is more than 25 % away from the median of
-all runs of the same test (same partition, benchmark and placement, all three
-binary sources pooled, since they share the same MPI library). Outliers are kept
+A run counts as an OUTLIER when it is more than 25 % away from the typical
+value of a healthy node for the same test (same partition, benchmark and
+placement, all three binary sources pooled, since they share the same MPI
+library). The typical value is the median of the largest group of runs that
+agree within 25 %; on a tie, the group with the better performance wins
+(see healthy_center). Outliers are kept
 in all_runs.csv and in the plots, but are left out when computing reference
 values and tolerances. They are listed at the end so they can be discussed
 (e.g. a slow node pair).
@@ -36,7 +39,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUTLIER_LIMIT = 0.25      # relative distance from the median
+OUTLIER_LIMIT = 0.25      # relative distance from the healthy value
 MIN_TOLERANCE = 0.10      # never suggest a tolerance below 10 %
 
 SOURCES = {               # test name suffix -> binary source
@@ -114,6 +117,27 @@ def load(dirs):
     return runs
 
 
+def healthy_center(values, benchmark):
+    """Typical value of a healthy node for one test.
+
+    A plain median fails when many runs land on bad nodes (e.g. half of the
+    Iris Broadwell runs ran on iris-102/iris-104): it then falls between the
+    good and the bad values. Instead, take the largest group of values that
+    agree within OUTLIER_LIMIT; if two groups are equally large, take the one
+    with better performance (higher bandwidth, lower latency), because the
+    reference must describe a healthy node. Return the median of that group.
+    """
+    best = None
+    for c in values:
+        group = [v for v in values if abs(v - c) / c <= OUTLIER_LIMIT]
+        med = statistics.median(group)
+        better = med if benchmark == 'bandwidth' else -med
+        score = (len(group), better)
+        if best is None or score > best[0]:
+            best = (score, med)
+    return best[1]
+
+
 def summarise(runs):
     # Outliers are judged against ALL sources of the same test pooled
     # together: the three binary sources use the same MPI and perform the
@@ -123,7 +147,7 @@ def summarise(runs):
         pooled[(r['partition'], r['benchmark'], r['placement'])].append(r)
     pooled_spread = {}
     for key, rs in pooled.items():
-        med = statistics.median(r['value'] for r in rs)
+        med = healthy_center([r['value'] for r in rs], key[1])
         for r in rs:
             r['outlier'] = abs(r['value'] - med) / med > OUTLIER_LIMIT
         # Normal run-to-run variation of this test, from the non-outlier runs
@@ -324,7 +348,7 @@ def main():
 
     outliers = [r for r in runs if r['outlier']]
     print(f'\n{len(outliers)} outlier run(s) (> {int(OUTLIER_LIMIT * 100)} % '
-          'from the median, excluded from the references):')
+          'from the healthy value, excluded from the references):')
     for r in outliers:
         print(f'  {r["time"]}  {r["partition"]:15} {r["benchmark"]:9} '
               f'{r["placement"]:12} {r["source"]:9} {r["value"]:>9} '
