@@ -2,7 +2,7 @@
 """Verify/cache the official OMB 7.5 source archive and extract it safely.
 
 The cache is shared across ReFrame runs; the extracted build tree is per-run.
-Requires Python 3.8+ and a POSIX filesystem (fcntl.lockf/flock).
+Works with Python 3.6+ (the system Python of the compute nodes) and needs a POSIX filesystem (fcntl.lockf/flock).
 """
 
 import argparse
@@ -58,7 +58,10 @@ def download_verified(cache, url):
             os.replace(tmp, cache)
             print('[OMB source] Downloaded and SHA-256 verified', flush=True)
         finally:
-            tmp.unlink(missing_ok=True)
+            # (no unlink(missing_ok=True): the build job runs with the
+            # system Python, which is older than 3.8)
+            if tmp.exists():
+                tmp.unlink()
 
 
 def extract_verified(cache, destination):
