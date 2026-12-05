@@ -26,8 +26,9 @@ sources: the existing module, a generic source build, and an EasyBuild build.
 
 ## Setup
 
-Log in to the cluster and clone the repository into your home directory
-(the batch scripts expect it at `~/hpc-software-environment-project`):
+Log in to the cluster and clone the repository (any folder works; the batch
+scripts use the folder they are submitted from, so always run `sbatch` from the
+repository root):
 
 ```sh
 git clone https://github.com/angelri03/hpc-software-environment-project.git ~/hpc-software-environment-project
