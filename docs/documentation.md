@@ -68,7 +68,43 @@ The full numbers are in [results/csv/summary.csv](../results/csv/summary.csv) (o
 ![Iris Skylake latency](images/iris_skylake_latency.png)
 ![Iris Skylake bandwidth](images/iris_skylake_bandwidth.png)
 
-TODO: discussion of the results (trend across placements, differences between binary sources and clusters, outliers).
+### Summary
+
+Median latency (µs). Ranges are the per-source references.
+
+| Placement | Aion | Iris Broadwell | Iris Skylake |
+| --- | --- | --- | --- |
+| same NUMA (Iris: same socket) | 0.57 | 1.81 | 1.93 |
+| cross NUMA | 2.33 | – | – |
+| cross socket | 3.77 | 3.65 | 3.78 |
+| inter-node | 4.2–4.3 | 3.9–4.1 | 4.5–4.6 |
+
+Median bandwidth (MB/s)
+
+| Placement | Aion | Iris Broadwell | Iris Skylake |
+| --- | --- | --- | --- |
+| same NUMA (Iris: same socket) | 14,700 | 16,400 | 20,000 |
+| cross NUMA | 12,000 | – | – |
+| cross socket | 9,450 | ~16,000 | ~19,900 |
+| inter-node | 12,330 | 12,110 | 12,110 |
+
+- **Placement matters more than the build.** On Aion, latency rises about sevenfold from same NUMA (0.57 µs) to inter-node (4.2–4.3 µs). The existing module, generic build and EasyBuild build give the same numbers within run-to-run noise, because all three use the same OpenMPI.
+- **Iris vs. Aion.** Same-socket latency on Iris is about three times Aion's same-NUMA latency. On Iris, crossing sockets costs almost no bandwidth; on Aion it drops from 14,700 to 9,450 MB/s.
+- **Inter-node bandwidth** is 12,110–12,330 MB/s on both clusters (100 Gb/s InfiniBand) and varies by less than 0.4 %, the most stable value we measured.
+- **Run-to-run variation** differs by test: intra-node latency < 1 % (max 1.6 %), inter-node latency 2.5–6 %, intra-node bandwidth up to 6 % with single runs up to 19 % off. This is why tolerances are set per test (10–25 %).
+- **Limitation:** Iris has only 2–3 runs per test (exclusive jobs wait 20+ hours), against about 10 on Aion, so its references are less certain.
+
+### Faulty nodes
+
+The tests found three slow nodes:
+
+| Node | Test | Measured | Healthy |
+| ---- | ---- | -------- | ------- |
+| aion-0065 | inter-node latency / bandwidth | 7.9–9.9 µs / 4,800–6,900 MB/s | 4.2 µs / 12,330 MB/s |
+| iris-102 (30 Nov) | same-socket latency / bandwidth | 4.7 µs / 7,100 MB/s | 1.8 µs / 16,400 MB/s |
+| iris-104 (5 Dec) | same-socket latency / bandwidth | 4.7 µs / ~7,000 MB/s | 1.8 µs / 16,400 MB/s |
+
+aion-0065 and iris-102 were reported to the ULHPC team and taken out of production. iris-104 was found later has not been reported yet.
 
 ## Problems and Fixes
 
@@ -83,3 +119,11 @@ On Iris, MPI start-up failed because of a PMIx initialization issue. All three i
 ### Jobs preempted with QOS `low`
 
 Jobs submitted without an explicit QOS ran with QOS `low` and could be preempted. Fix: `--qos=normal` in the partition access options (see [QOS `normal`](#qos-normal)).
+
+### Long queue waits on Iris
+
+The benchmark jobs need exclusive nodes, and on Iris they waited more than 20 hours in the queue. The Iris controller job therefore has a 24 h time limit, and Iris has only 2–3 runs per test so far.
+
+### Slurm database outage
+
+A Slurm database outage stopped two runs, which were resubmitted.
