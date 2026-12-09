@@ -22,7 +22,7 @@ sources: the existing module, a generic source build, and an EasyBuild build.
 | `run_iris.sh`   | Batch script: runs all tests on one Iris node type                    |
 | `analysis/`     | Script that turns the results into tables, plots and reference values |
 | `results/`      | Results we chose to keep: perflogs and CSV tables                     |
-| `docs/`         | Documentation, CPU topology diagrams and result plots                 |
+| `docs/`         | Documentation, report, CPU topology diagrams and result plots         |
 
 ## Setup
 
