@@ -1,6 +1,6 @@
 # Documentation
 
-The written report can be found here: [Overleaf](https://www.overleaf.com/project/6af4593cada2c998fe33b0e6/share#767543434073af06c15fbf71f8d3d19ea30c020ac0969bd9) or [PDF](/docs/report.pdf).
+The written report can be found here: [Overleaf](https://www.overleaf.com/project/6af4593cada2c998fe33b0e6/share#767543434073af06c15fbf71f8d3d19ea30c020ac0969bd9) or [PDF](report.pdf) (full documentation).
 
 This document explains the design decisions behind the OSU Micro-Benchmarks tests, how the reference values were derived, and the problems we ran into.
 For how to run the tests see the main [README](../README.md); for what each test does see [reframe/README.md](../reframe/README.md).
@@ -60,8 +60,6 @@ The reference values in `reframe/references.py` are generated from the measureme
 
 If `references.py` is missing, the tests still run and check the CPU binding, but skip the performance check.
 
-Why we expect these values to stay stable, and which changes would shift them (e.g. OpenMPI/UCX updates, InfiniBand driver or firmware changes, different compiler flags, faulty nodes), is discussed in the section *Stability of the Reference Values* of the [report](report.pdf).
-
 ## Results
 
 The full numbers are in [results/csv/summary.csv](../results/csv/summary.csv) (one row per test) and [results/csv/all_runs.csv](../results/csv/all_runs.csv) (one row per run, with the nodes it ran on). The test ran from 27 November to 5 December 2026 and recorded 330 benchmark runs. The raw ReFrame perflogs of the campaign are in [results/perflogs/](../results/perflogs/); `python3 analysis/analyze.py results/perflogs` regenerates the CSVs, the plots and `reframe/references.py` from them.
@@ -101,13 +99,7 @@ Median bandwidth (MB/s)
 | cross socket | 9,450 | ~16,000 | ~19,900 |
 | inter-node | 12,330 | 12,110 | 12,110 |
 
-- **Placement matters more than the build.** On Aion, latency rises about sevenfold from same NUMA (0.57 µs) to inter-node (4.2–4.3 µs). The existing module, generic build and EasyBuild build give the same numbers within run-to-run noise, because all three use the same OpenMPI.
-- **Iris vs. Aion.** Same-socket latency on Iris is about three times Aion's same-NUMA latency. On Iris, crossing sockets costs almost no bandwidth; on Aion it drops from 14,700 to 9,450 MB/s.
-- **Inter-node bandwidth** is 12,110–12,330 MB/s on both clusters (100 Gb/s InfiniBand, i.e. 97–99 % of the 12,500 MB/s link rate) and varies by less than 0.4 %, the most stable value we measured.
-- **Inter-node latency depends on the node pair.** On Aion the runs form two groups: about 3.88 µs (e.g. aion-0255/0257, aion-0179/0187, aion-0118/0128) and about 4.33 µs (e.g. aion-0039/0158, aion-0085/0212), with all three binary sources giving the same value on the same pair. We suspect the number of switch hops between the two nodes, but have not verified it. The median of 4.2–4.3 µs mixes both groups, and the 20 % tolerance covers both. Iris Skylake shows the same pattern (4.31 vs. 4.65 µs).
-- **Comparison with the expected values** from the project description (Aion): intra-node latency ~2.3 µs (ours: 2.33 µs cross NUMA), inter-node latency ~3.9 µs (ours: 3.88 µs on the faster pairs, 4.33 µs on the slower), bandwidth ~12,000 MB/s (ours: 12,330 MB/s inter-node).
-- **Run-to-run variation** differs by test: intra-node latency < 1 % (max 1.6 %), inter-node latency 2.5–6 % (mostly the two node-pair groups above), intra-node bandwidth up to 6 % with single runs up to 19 % off. This is why tolerances are set per test (10–25 %).
-- **Limitation:** Iris has only 1–3 runs per test and binary source (exclusive jobs wait 20+ hours), against 10–11 on Aion, so its references are less certain. On Iris Broadwell many runs landed on the faulty nodes and were removed as outliers: all six EasyBuild references, five of the six module references and two generic references rest on a single healthy run, and their tolerances are the 10 % minimum rather than a measured spread.
+The three binary sources give the same results within run-to-run noise, because all three use the same OpenMPI. The analysis of these results (the effect of placement, the inter-node results, the comparison with the expected values from the project description, and why we expect the references to stay stable) is in the *Results* section of the [report](report.pdf).
 
 ### Faulty nodes
 
@@ -119,7 +111,7 @@ The tests found three slow nodes:
 | iris-102 (30 Nov) | same-socket latency / bandwidth | 4.7 µs / 7,100 MB/s | 1.8 µs / 16,400 MB/s |
 | iris-104 (5 Dec) | same-socket latency / bandwidth | 4.7 µs / ~7,000 MB/s | 1.8 µs / 16,400 MB/s |
 
-On each node, every binary source that ran there was equally slow, so the cause is the node, not the build. On iris-102 and iris-104, cross-socket results were degraded too (6.8–7.7 µs, 6,800–6,900 MB/s) and inter-node latency was 5.6 µs instead of 3.9 µs, while inter-node bandwidth was normal, which points to a problem inside the node rather than in the network.
+On each node, every binary source that ran there was equally slow, so the cause is the node, not the build. If a test fails its performance check on a single node, check `all_runs.csv` for that node before suspecting the test.
 
 aion-0065 and iris-102 were reported to the ULHPC team and taken out of production. iris-104 was found later and has not been reported yet.
 
